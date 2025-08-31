@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>透過する余白2｜予約フォーム</title>
+  <style>
+    :root{--bg:#0b0b0c;--card:#141416;--ink:#f2f3f5;--muted:#a9adb6;--accent:#e6b35a;--ok:#44c38a;--err:#ff6b6b}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(1200px 700px at 75% 30%, #3a2b17 0%, #0b0b0c 55%), var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Hiragino Kaku Gothic ProN","Noto Sans JP","Meiryo",sans-serif;line-height:1.6}
+    header{padding:28px 16px 8px;text-align:center}
+    header h1{margin:0;font-weight:800;letter-spacing:.08em}
+    header .subtitle{color:var(--muted);font-size:.95rem}
+    .wrap{max-width:780px;margin:0 auto;padding:16px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(6px);
+      border-radius:20px;box-shadow:0 10px 35px rgba(0,0,0,.45);padding:20px}
+    .grid{display:grid;gap:14px}
+    @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+    label{display:block;font-weight:600;margin-bottom:6px}
+    .help{font-size:.88rem;color:var(--muted)}
+    input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#0e0f11;color:var(--ink)}
+    input[type="radio"],input[type="checkbox"]{width:auto}
+    fieldset{border:1px dashed rgba(255,255,255,.2);padding:14px 14px 6px;border-radius:14px}
+    legend{padding:0 6px;color:var(--accent);font-weight:700}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+    button{cursor:pointer;border:0;border-radius:14px;padding:12px 18px;font-weight:700}
+    .primary{background:var(--accent);color:#1b1206}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:var(--ink)}
+    .notice{margin-top:12px;font-size:.95rem;color:var(--muted)}
+    .success{color:var(--ok)}
+    .error{color:var(--err)}
+    .footer{margin:22px 0 10px;text-align:center;color:var(--muted);font-size:.9rem}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>「透過する余白2」予約フォーム</h1>
+    <p class="subtitle">gallery KONOMURA｜10/16–17｜19:00 start｜3,000円（1ドリンク付）</p>
+  </header>  <main class="wrap">
+    <div class="card">
+      <form id="reserveForm" autocomplete="on">
+        <input type="text" class="sr-only" name="website" tabindex="-1" aria-hidden="true" /><fieldset>
+      <legend>ご来場日</legend>
+      <label><input type="radio" name="date" value="10/16 (Wed)" required> 10/16（水）</label>
+      <label><input type="radio" name="date" value="10/17 (Thu)"> 10/17（木）</label>
+    </fieldset>
+
+    <div class="grid" style="margin-top:10px">
+      <div>
+        <label for="name">お名前 <span class="help">（必須・代表者）</span></label>
+        <input id="name" name="name" required placeholder="例：山田 太郎" />
+      </div>
+      <div>
+        <label for="kana">ふりがな</label>
+        <input id="kana" name="kana" placeholder="やまだ たろう" />
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label for="email">メールアドレス <span class="help">（確認返信をお送りします）</span></label>
+        <input id="email" name="email" type="email" required placeholder="example@mail.com" />
+      </div>
+      <div>
+        <label for="tel">電話番号 <span class="help">（任意）</span></label>
+        <input id="tel" name="tel" type="tel" inputmode="tel" placeholder="090-1234-5678" />
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label for="qty">枚数</label>
+        <select id="qty" name="qty">
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+          <option>6</option>
+        </select>
+      </div>
+      <div>
+        <label for="unit">応援している出演ユニット <span class="help">（任意）</span></label>
+        <select id="unit" name="unit">
+          <option value="">未選択</option>
+          <option value="nakanakanainaka">nakanakanainaka</option>
+          <option value="淡く、揺らぐ">淡く、揺らぐ</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for="note">備考（同伴者名、バリアフリー配慮、開場時間の確認など）</label>
+      <textarea id="note" name="note" rows="4"></textarea>
+    </div>
+
+    <label style="display:block;margin-top:6px">
+      <input type="checkbox" id="consent" required /> 予約内容を確認し、返信メールをもって予約確定となることに同意します。
+    </label>
+
+    <div class="actions">
+      <button type="submit" class="primary">予約メールを作成</button>
+      <button type="button" class="ghost" id="copyBtn">内容をコピー</button>
+    </div>
+    <p id="msg" class="notice" role="status"></p>
+  </form>
+
+  <p class="notice">※ このフォームはお使いのメールアプリを開き、<strong>主催者宛てのメール本文を自動生成</strong>します。メール送信後、主催者からの返信をもって予約完了です。<br>
+  ※ Googleフォーム等へ切替える場合は、下の「導入メモ」を参考にしてください。</p>
+</div>
+
+<div class="footer">主催：透過する余白 実行チーム｜会場：gallery KONOMURA（大阪・桃谷）</div>
+
+<details class="card" style="margin-top:12px">
+  <summary>導入メモ｜宛先の変更・Googleフォームへの切替</summary>
+  <ol>
+    <li>このファイルの <code>ORGANIZER_EMAIL</code> を主催者メールに変更。</li>
+    <li>Googleフォームを使う場合は、同じ設問を作成し、回答先をスプレッドシートに連携。受付上限に達したらフォームを非公開に。</li>
+    <li>GoogleフォームのURLをSNSプロフィールやQRコードに設定。</li>
+  </ol>
+</details>
+
+  </main>  <script>
+    // ★ ここをあなたのアドレスに変更してください
+    const ORGANIZER_EMAIL = "namaehashingo@gmail.com"; // ←主催者の受信用アドレス
+    const SUBJECT = encodeURIComponent("【予約】透過する余白2（gallery KONOMURA）");
+
+    function composeBody(data){
+      const lines = [
+        "▼ご来場日: " + (data.get('date')||''),
+        "▼枚数: " + (data.get('qty')||'1') + " 枚",
+        "▼お名前: " + (data.get('name')||''),
+        "▼ふりがな: " + (data.get('kana')||''),
+        "▼メール: " + (data.get('email')||''),
+        "▼電話: " + (data.get('tel')||''),
+        "▼応援ユニット: " + (data.get('unit')||''),
+        "▼備考: \n" + (data.get('note')||''),
+        "\n— 料金: 3,000円(1ドリンク付) / 開演: 19:00 / 会場: gallery KONOMURA",
+        "— このメール送信後、主催からの返信をもって予約確定となります。"
+      ];
+      return encodeURIComponent(lines.join("\n"));
+    }
+
+    document.getElementById('reserveForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const form = e.currentTarget;
+      const fd = new FormData(form);
+      if (fd.get('website')) return; // bot
+      if (!document.getElementById('consent').checked){
+        document.getElementById('msg').textContent = '同意にチェックを入れてください。';
+        document.getElementById('msg').className = 'notice error';
+        return;
+      }
+      const body = composeBody(fd);
+      const link = `mailto:${encodeURIComponent(ORGANIZER_EMAIL)}?subject=${SUBJECT}&body=${body}`;
+      window.location.href = link;
+      const m = document.getElementById('msg');
+      m.textContent = 'メール作成画面が開かない場合は「内容をコピー」から本文を貼り付けて送信してください。';
+      m.className = 'notice success';
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', ()=>{
+      const fd = new FormData(document.getElementById('reserveForm'));
+      const text = decodeURIComponent(composeBody(fd));
+      navigator.clipboard.writeText("件名: " + decodeURIComponent(SUBJECT) + "\n宛先: " + ORGANIZER_EMAIL + "\n\n" + text).then(()=>{
+        const m = document.getElementById('msg');
+        m.textContent = '予約内容をクリップボードにコピーしました。メールに貼り付けてお送りください。';
+        m.className = 'notice success';
+      });
+    });
+  </script></body>
+</html>
